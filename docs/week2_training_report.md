@@ -121,7 +121,11 @@ A falling training loss alone does not prove good generalization. Compare traini
 
 Do not submit blank or invented results as measured values. If the run fails or is interrupted, document the error and completed epochs.
 
-## 9. Challenges and troubleshooting
+## 9. Execution evidence status
+
+The workflow definition is committed to the repository. Its first GitHub Actions run (run number 1) ended with a failed conclusion, and the available Actions connector did not return a job or artifact record for that run. Therefore, no training completion, epoch count, or model metric is claimed in this report yet. Inspect the run in the repository's Actions tab, resolve any repository Actions setting or workflow error, and rerun until an artifact is produced. Update the results table only from that artifact or a locally executed run.
+
+## 10. Challenges and troubleshooting
 
 - **First-run downloads:** model and dataset downloads require internet access and disk space.
 - **Out-of-memory errors:** reduce batch size first, then image size.
@@ -130,7 +134,7 @@ Do not submit blank or invented results as measured values. If the run fails or 
 - **Overfitting:** the small dataset can produce unstable validation metrics. Use more varied labelled data and an independent split.
 - **Class imbalance:** report per-class AP and inspect the confusion matrix, not only aggregate mAP.
 
-## 10. Improvements
+## 11. Improvements
 
 1. Replace the small sample with a larger, legally usable detection dataset.
 2. Use sequence-aware train/validation/test splits for video-derived images.
@@ -140,6 +144,6 @@ Do not submit blank or invented results as measured values. If the run fails or 
 6. Measure end-to-end latency on intended deployment hardware.
 7. Add tracking only after evaluating the detector baseline.
 
-## 11. Conclusion
+## 12. Conclusion
 
 This implementation provides a reproducible starting point for practical detector training: it loads pretrained weights, downloads a public sample dataset, fine-tunes the detector, validates the best checkpoint, and saves machine-readable metrics and training history. The next necessary step is to execute the experiment and attach genuine logs and plots. COCO128 is a pipeline demonstration, not evidence of production readiness.
