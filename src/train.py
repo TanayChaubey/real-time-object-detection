@@ -30,7 +30,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--patience", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--project", default="runs/week2")
+    parser.add_argument(
+        "--project",
+        default=str(Path(__file__).resolve().parents[1] / "runs" / "week2"),
+    )
     parser.add_argument("--name", default="yolo11n_coco128")
     parser.add_argument("--device", default="")
     parser.add_argument("--resume", action="store_true")
