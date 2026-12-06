@@ -77,7 +77,7 @@ The full documented workflow is in notebooks/week2_yolo_training.ipynb. The meth
 
 ## Reproducible GitHub Actions training
 
-A hosted CPU training workflow is available at `.github/workflows/week2-training.yml`. A push that changes the training workflow, training script, or requirements on `week4-integration` starts the baseline run; it can also be started manually from the Actions tab. The default run requests 30 epochs and batch size 8. The workflow records the runner environment and uploads the generated run directory (epoch CSV, plots, validation summary, and checkpoints) as an artifact. Hosted-run results describe the GitHub runner, not the local MacBook. Check the Actions run and download its artifact before writing numeric results into the report.
+A hosted CPU training workflow is available at `.github/workflows/week2-training.yml`. A push that changes the training workflow, training script, or requirements on `week4-integration` starts the baseline run; it can also be started manually from the Actions tab. The default run requests 30 epochs and batch size 8. The workflow records the runner environment and uploads the generated run directory (epoch CSV, plots, validation summary, and checkpoints) as an artifact. **Verified run #7 completed 30 epochs and uploaded week2-yolo11n-training-7**; its metrics and evidence are documented in docs/week2_training_report.md. Hosted-run results describe the GitHub runner, not the local MacBook.
 
 ## Training outputs
 
@@ -93,7 +93,7 @@ Generated runs and model weights are ignored by Git to avoid large accidental co
 
 ## Dataset and metric caveat
 
-COCO128 is a small public sample dataset used to verify the training pipeline. It is not sufficient to claim production-level accuracy or generalization. The report deliberately contains no fabricated metric values. Run training and validation, then use the generated results.csv and week2_summary.json to complete the results section.
+COCO128 is a small public sample dataset used to verify the training pipeline. It is not sufficient to claim production-level accuracy or generalization. The report records the measured run #7 metrics from results.csv and week2_summary.json. COCO128 remains a small sample and is not sufficient to claim production-level accuracy or generalization.
 
 For object detection, report precision, recall, mAP@50, and mAP@50–95. Also inspect box/classification/DFL losses, per-class behavior, false positives, false negatives, and runtime on identified hardware.
 
@@ -103,7 +103,7 @@ For object detection, report precision, recall, mAP@50, and mAP@50–95. Also in
 - [x] Image, video, and webcam inference scripts.
 - [x] Week 2 YOLO11n training script.
 - [x] Documented Week 2 notebook and report.
-- [ ] Confirm a successful GitHub Actions or local training run and preserve genuine logs/plots.
+- [x] Complete a 30-epoch GitHub Actions training run and preserve genuine logs, plots, metrics, and checkpoints (run #7).
 - [ ] Evaluate on a larger independent or target-domain dataset.
 - [ ] Compare model sizes and augmentation settings.
 
