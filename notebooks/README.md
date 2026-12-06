@@ -1,12 +1,15 @@
-# Notebooks
+# Week 2 notebook
 
-The first milestone is kept in Python scripts so the inference path can be run from a terminal.
+Open `week2_yolo_training.ipynb` and run the cells from top to bottom.
 
-A notebook will be added after a dataset and experiment environment are selected. It should record:
-- dataset inspection and class distribution;
-- sample images and bounding-box visualizations;
-- baseline predictions;
-- validation metrics and error examples;
-- model and hardware settings.
+The notebook records:
+- the Python, PyTorch, and accelerator environment;
+- the YOLO11n + COCO128 experiment configuration;
+- fine-tuning from pretrained weights;
+- epoch-level training history and loss curves;
+- final validation precision, recall, and mAP;
+- a JSON summary and an error-analysis checklist.
 
-No fabricated outputs or metric values are included at this stage.
+The notebook is an executable experiment template. Its empty outputs are intentional until the user runs it. Do not treat unexecuted cells as evidence of training.
+
+For a reproducible hosted run, use the **Week 2 YOLO11n training** workflow in the repository's Actions tab. It runs the training script on a GitHub-hosted CPU runner and uploads the generated CSV, plots, metrics summary, and checkpoints as a workflow artifact. The hosted-run hardware must be identified as GitHub Actions runner hardware, not as the user's MacBook.
