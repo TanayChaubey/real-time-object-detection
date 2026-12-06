@@ -1,0 +1,71 @@
+name: Week 2 YOLO11n training
+
+on:
+  push:
+    branches:
+      - week4-integration
+    paths:
+      - ".github/workflows/week2-training.yml"
+      - "src/train.py"
+      - "requirements.txt"
+  workflow_dispatch:
+    inputs:
+      epochs:
+        description: "Number of training epochs"
+        required: true
+        default: "30"
+        type: string
+      batch:
+        description: "Training batch size"
+        required: true
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MPLBACKEND: Agg
+      YOLO_CONFIG_DIR: ${{ runner.temp }}/ultralytics
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Record environment
+        run: |
+          python --version
+          python -c "import torch, ultralytics; print('PyTorch:', torch.__version__); print('Ultralytics:', ultralytics.__version__); print('CUDA available:', torch.cuda.is_available())"
+          lscpu | grep -E 'Model name|CPU\(s\)' | head -n 2
+          df -h .
+
+      - name: Train and validate YOLO11n on COCO128
+        run: |
+          EPOCHS="${{ github.event.inputs.epochs || '30' }}"
+          BATCH="${{ github.event.inputs.batch || '8' }}"
+          python -u -m src.train --device cpu --epochs "$EPOCHS" --imgsz 640 --batch "$BATCH" --workers 2 --patience 10 --seed 42
+
+      - name: Preserve training logs, plots, metrics, and checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week2-yolo11n-training-${{ github.run_number }}
+          path: |
+            runs/week2/yolo11n_coco128/
+          if-no-files-found: warn
+          retention-days: 30
