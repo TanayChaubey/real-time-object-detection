@@ -75,6 +75,10 @@ For a short CPU smoke test:
 
 The full documented workflow is in notebooks/week2_yolo_training.ipynb. The methodology, parameters, evaluation metrics, limitations, and improvement plan are in docs/week2_training_report.md.
 
+## Reproducible GitHub Actions training
+
+A hosted CPU training workflow is available at `.github/workflows/week2-training.yml`. A push that changes the training workflow, training script, or requirements on `week4-integration` starts the baseline run; it can also be started manually from the Actions tab. The default run requests 30 epochs and batch size 8. The workflow records the runner environment and uploads the generated run directory (epoch CSV, plots, validation summary, and checkpoints) as an artifact. Hosted-run results describe the GitHub runner, not the local MacBook. Check the Actions run and download its artifact before writing numeric results into the report.
+
 ## Training outputs
 
 The script writes epoch history, plots, checkpoints, and a JSON summary under runs/week2/yolo11n_coco128 by default. Important files include:
@@ -99,7 +103,7 @@ For object detection, report precision, recall, mAP@50, and mAP@50–95. Also in
 - [x] Image, video, and webcam inference scripts.
 - [x] Week 2 YOLO11n training script.
 - [x] Documented Week 2 notebook and report.
-- [ ] Execute the training run and preserve genuine logs/plots.
+- [ ] Confirm a successful GitHub Actions or local training run and preserve genuine logs/plots.
 - [ ] Evaluate on a larger independent or target-domain dataset.
 - [ ] Compare model sizes and augmentation settings.
 
