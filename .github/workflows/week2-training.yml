@@ -55,6 +55,8 @@ jobs:
           df -h .
 
       - name: Train and validate YOLO11n on COCO128
+        env:
+          YOLO_CONFIG_DIR: ${{ runner.temp }}/ultralytics
         run: |
           EPOCHS="${{ github.event.inputs.epochs || '30' }}"
           BATCH="${{ github.event.inputs.batch || '8' }}"
