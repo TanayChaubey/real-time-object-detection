@@ -91,7 +91,7 @@ Manual tests were performed locally on a MacBook Air M1 in the Anaconda environm
 | T05 | Upload valid video | Annotated MP4 returned and playable | **Passed** — endpoint returned `inspection_result.mp4` with `video/mp4` content type and content length 6,387,476 bytes. The downloaded video played and displayed a `person` detection with a blue bounding box and confidence around 0.95. |
 | T06 | Upload unsupported/corrupt video | Clear client error | **Not tested** — requires a separate negative test. |
 | T07 | Use Streamlit client | Results displayed to the operator | **Partially verified** — image upload through the frontend displayed two detections. Record a separate frontend video-playback result if tested through Streamlit. |
-| T08 | Webcam inference | Existing CLI webcam path remains available | **Not tested** — hardware-dependent. |
+| T08 | Webcam inference | Existing CLI webcam path remains available | **Not tested** — hardware-dependent. |\n| T09 | Mocked video API response | HTTP 200 with `video/mp4` content | **Passed** — covered by the five-test GitHub Actions run. |
 
 Automated test command and result:
 
@@ -101,7 +101,7 @@ python -m pytest -q
 4 passed in 1.08s
 ```
 
-The direct `pytest -q` command initially failed during test collection because the `src` package was not resolved on the import path. Running the suite as `python -m pytest -q` from the repository root succeeded.
+The original local run had four tests. The fifth test now covers the video response path using mocked capture/writer objects. The direct `pytest -q` command initially failed during test collection because the `src` package was not resolved on the import path. Running the suite as `python -m pytest -q` from the repository root succeeded in both the local run and GitHub Actions.
 
 ## Challenges and engineering considerations
 
@@ -113,7 +113,7 @@ The direct `pytest -q` command initially failed during test collection because t
 
 ## Results and limitations
 
-The local integration was exercised successfully for API startup, image inference, annotated image output, video inference and annotated MP4 playback. The automated API test suite passed all four tests when run with `python -m pytest -q`.
+The local integration was exercised successfully for API startup, image inference, annotated image output, video inference and annotated MP4 playback. The automated API test suite passed all five tests in GitHub Actions with `python -m pytest -q`.
 
 The prototype uses the pretrained YOLO11n model and reports general object detections. It does **not** independently classify products as defective or non-defective. The dog/frisbee and person detections demonstrate general COCO-style object recognition, not defect recognition or quality-control accuracy.
 
@@ -125,7 +125,7 @@ The current verification does not establish performance under concurrent load, s
 - [x] Implement REST API for image and video inference.
 - [x] Implement a basic operator-facing prototype.
 - [x] Add automated API tests with a mocked detector.
-- [x] Execute automated tests and record actual results (4 passed).
+- [x] Execute automated tests and record actual results (5 passed in GitHub Actions).
 - [x] Perform live image and video inference checks.
 - [ ] Test unsupported/corrupt video handling.
 - [ ] Test webcam path, if required and available.
