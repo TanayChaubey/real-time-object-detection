@@ -93,7 +93,7 @@ Generated runs and model weights are ignored by Git to avoid large accidental co
 
 ## Dataset and metric caveat
 
-COCO128 is a small public sample dataset used to verify the training pipeline. It is not sufficient to claim production-level accuracy or generalization. The report records the measured run #7 metrics from results.csv and week2_summary.json. COCO128 remains a small sample and is not sufficient to claim production-level accuracy or generalization.
+COCO128 is a small public sample dataset used to verify the training pipeline. The report records the measured run #7 metrics from results.csv and week2_summary.json. These results do not establish production-level accuracy or generalization.
 
 For object detection, report precision, recall, mAP@50, and mAP@50–95. Also inspect box/classification/DFL losses, per-class behavior, false positives, false negatives, and runtime on identified hardware.
 
@@ -148,6 +148,8 @@ Run API unit tests (the detector is mocked; no weights or GPU are needed):
 ```bash
 python -m pytest -q
 ```
+
+GitHub Actions runs this API test suite on pushes to `main` and `week4-integration`, and on pull requests targeting `main`.
 
 The automated API tests use a mocked detector and do not require model weights or a GPU. The original local Anaconda test run completed with **4 passed**. The GitHub Actions test workflow now runs all five API tests, including a mocked video-response test; the latest run passed **5 tests** on Python 3.11. The direct `pytest -q` command initially failed to resolve the `src` package, so use the module invocation from the repository root.
 
