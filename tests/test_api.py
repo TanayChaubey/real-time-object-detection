@@ -85,3 +85,52 @@ def test_image_endpoint_rejects_empty_file():
         files={"file": ("empty.jpg", b"", "image/jpeg")},
     )
     assert response.status_code == 400
+
+class FakeVideoCapture:
+    def __init__(self, path):
+        self.frames = [np.zeros((32, 32, 3), dtype=np.uint8)]
+
+    def isOpened(self):
+        return True
+
+    def get(self, prop):
+        return 25.0
+
+    def read(self):
+        if self.frames:
+            return True, self.frames.pop()
+        return False, None
+
+    def release(self):
+        pass
+
+
+class FakeVideoWriter:
+    def __init__(self, path, *args):
+        self.path = path
+
+    def isOpened(self):
+        return True
+
+    def write(self, frame):
+        pass
+
+    def release(self):
+        # A non-empty placeholder lets FileResponse exercise the response path.
+        with open(self.path, "wb") as output:
+            output.write(b"mock-mp4")
+
+
+def test_video_endpoint_returns_mp4(monkeypatch):
+    monkeypatch.setattr(api, "get_model", lambda: FakeModel())
+    monkeypatch.setattr(api.cv2, "VideoCapture", FakeVideoCapture)
+    monkeypatch.setattr(api.cv2, "VideoWriter", FakeVideoWriter)
+
+    response = client.post(
+        "/detect/video",
+        files={"file": ("sample.mp4", io.BytesIO(b"mock-video"), "video/mp4")},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "video/mp4"
+    assert response.content == b"mock-mp4"
