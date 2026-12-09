@@ -149,6 +149,6 @@ Run API unit tests (the detector is mocked; no weights or GPU are needed):
 python -m pytest -q
 ```
 
-The automated API tests use a mocked detector and do not require model weights or a GPU. In the tested Anaconda environment, `python -m pytest -q` completed with **4 passed**. The direct `pytest -q` command initially failed to resolve the `src` package, so use the module invocation from the repository root.
+The automated API tests use a mocked detector and do not require model weights or a GPU. The original local Anaconda test run completed with **4 passed**. The GitHub Actions test workflow now runs all five API tests, including a mocked video-response test; the latest run passed **5 tests** on Python 3.11. The direct `pytest -q` command initially failed to resolve the `src` package, so use the module invocation from the repository root.
 
 The local integration was also manually exercised for API startup, image inference, annotated image output, video inference and MP4 playback. Streamlit image upload was verified; Streamlit video playback, corrupt-video handling and webcam operation remain unverified. See [docs/week4_integration_report.md](docs/week4_integration_report.md) for architecture, API contracts, actual test outcomes and limitations.
