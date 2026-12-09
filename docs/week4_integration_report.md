@@ -97,11 +97,11 @@ Automated test command and result:
 
 ```text
 python -m pytest -q
-....                                                                     [100%]
-4 passed in 1.08s
+.....                                                                    [100%]
+5 passed, 1 warning in 1.59s (GitHub Actions, Python 3.11)
 ```
 
-The original local run had four tests. The fifth test now covers the video response path using mocked capture/writer objects. The direct `pytest -q` command initially failed during test collection because the `src` package was not resolved on the import path. Running the suite as `python -m pytest -q` from the repository root succeeded in both the local run and GitHub Actions.
+The original local Anaconda run had four tests. The fifth test now covers the video response path using mocked capture/writer objects. The GitHub Actions run passed all five tests. One deprecation warning was emitted by Starlette's TestClient integration with httpx; it did not affect the result. The direct `pytest -q` command initially failed during test collection because the `src` package was not resolved on the import path. Running the suite as `python -m pytest -q` from the repository root succeeded.
 
 ## Challenges and engineering considerations
 
@@ -113,7 +113,7 @@ The original local run had four tests. The fifth test now covers the video respo
 
 ## Results and limitations
 
-The local integration was exercised successfully for API startup, image inference, annotated image output, video inference and annotated MP4 playback. The automated API test suite passed all five tests in GitHub Actions with `python -m pytest -q`.
+The local integration was exercised successfully for API startup, image inference, annotated image output, video inference and annotated MP4 playback. The automated API test suite passed all five tests in GitHub Actions run [#1](https://github.com/TanayChaubey/real-time-object-detection/actions/runs/48356886249) with `python -m pytest -q`.
 
 The prototype uses the pretrained YOLO11n model and reports general object detections. It does **not** independently classify products as defective or non-defective. The dog/frisbee and person detections demonstrate general COCO-style object recognition, not defect recognition or quality-control accuracy.
 
