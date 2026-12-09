@@ -91,7 +91,8 @@ Manual tests were performed locally on a MacBook Air M1 in the Anaconda environm
 | T05 | Upload valid video | Annotated MP4 returned and playable | **Passed** — endpoint returned `inspection_result.mp4` with `video/mp4` content type and content length 6,387,476 bytes. The downloaded video played and displayed a `person` detection with a blue bounding box and confidence around 0.95. |
 | T06 | Upload unsupported/corrupt video | Clear client error | **Not tested** — requires a separate negative test. |
 | T07 | Use Streamlit client | Results displayed to the operator | **Partially verified** — image upload through the frontend displayed two detections. Record a separate frontend video-playback result if tested through Streamlit. |
-| T08 | Webcam inference | Existing CLI webcam path remains available | **Not tested** — hardware-dependent. |\n| T09 | Mocked video API response | HTTP 200 with `video/mp4` content | **Passed** — covered by the five-test GitHub Actions run. |
+| T08 | Webcam inference | Existing CLI webcam path remains available | **Not tested** — hardware-dependent. |
+| T09 | Mocked video API response | HTTP 200 with `video/mp4` content | **Passed** — covered by the five-test GitHub Actions run. |
 
 Automated test command and result:
 
