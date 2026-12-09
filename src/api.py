@@ -128,7 +128,7 @@ async def detect_video(file: UploadFile = File(...)) -> FileResponse:
                 if writer is None:
                     height, width = annotated.shape[:2]
                     writer = cv2.VideoWriter(
-                        output_path, cv2.VideoWriter_fourcc(*"mp4v"),
+                        output_path, cv2.VideoWriter_fourcc(*"avc1"),
                         fps, (width, height)
                     )
                     if not writer.isOpened():
